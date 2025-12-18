@@ -7,6 +7,8 @@
 - Estos son middlewares de aplicacion -> se aplican a todas las peticiones
 */
 
+import pool from "../database/db.js";
+
 // Middleware de aplicacion -> Se aplica a todas las peticiones y respuestas
 // Middleware (de aplicacion) logger -> Vamos a registrar por consola cada peticion que se produjo
 export const loggerUrl = (req, res, next) => {
@@ -33,4 +35,23 @@ export const validateId = (req, res, next) => {
     console.log("Id validado: ", req.id);
 
     next();
+}
+
+// Middleware para registrar acceso a rutas admin
+export const logAdminAccess = async (req, res, next) => {
+    try {
+        const usuario = req.query.usuario || "administrador";
+        const accion = "login";
+        
+        const query = `
+            INSERT INTO admin_logs (usuario, accion, fecha)
+            VALUES (?, ?, NOW())
+        `;
+        
+        await pool.execute(query, [usuario, accion]);
+        next();
+    } catch (error) {
+        console.error("Error al registrar acceso admin:", error);
+        next(); // Continuar aunque falle el logging
+    }
 }

@@ -48,8 +48,9 @@ let productList = document.getElementById("products-list");
             console.log(id) //Para confirmar que se recibio el id correctamente
 
             try {
+                // Use DELETE method (server also accepts PUT for compatibility)
                 let response = await fetch(`${url}/api/productos/${id}`, {
-                    method: "PUT"
+                    method: "DELETE"
                 });
 
                 let result = await response.json();

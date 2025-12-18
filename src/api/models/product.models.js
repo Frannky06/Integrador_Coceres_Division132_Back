@@ -1,19 +1,26 @@
 import connection from "../database/db.js";  //Trae la conexión a la base de datos para poder hacer consultas.
 
 // Seleccionar todos los productos
-const selectAllProducts = () => { //Exporta una arrow function llamada selectAllProducts que se encargará de obtener todos los productos de la base de datos
-
-    const sql = "SELECT * FROM productos"; //Guardás la consulta SQL en una variable
-
-    return connection.query(sql);//Ejecutás la consulta usando el método query del objeto connection y retornás el resultado de esa consulta(te da los valores de la tabla products)
+const selectAllProducts = async () => { //Exporta una arrow function llamada selectAllProducts que se encargará de obtener todos los productos de la base de datos
+    const sql = "SELECT * FROM productos WHERE activo = 1";
+    try {
+        return await connection.query(sql);
+    } catch (err) {
+        console.error("Error en selectAllProducts:", err && err.code ? { code: err.code, message: err.message } : err);
+        return [ [] ]; // devolver formato esperado: [rows]
+    }
 
 }
 
 // Seleccionar producto por id
-const selectProductWhereId = (id) => {
-    // Los ? representan los placeholders, se usan por temas de seguridad para prevenir inyecciones SQL
+const selectProductWhereId = async (id) => {
     const sql = `SELECT * FROM productos where id = ?`;
-    return connection.query(sql, [id]); // El id reemplaza nuestro ?
+    try {
+        return await connection.query(sql, [id]);
+    } catch (err) {
+        console.error("Error en selectProductWhereId:", err && err.code ? { code: err.code, message: err.message } : err);
+        return [ [] ];
+    }
 }
 
 export const insertProduct = (nombre, precio, categoria, img) =>{

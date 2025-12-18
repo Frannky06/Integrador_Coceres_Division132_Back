@@ -61,12 +61,21 @@ export const postProduct = async (req, res) => {
 
 export const deleteProduct = async (req, res) => {
     try {
-        let { id } = req.params;
-        const [result] = await ProductModels.deleteProductById(id)
+        const id = req.params?.id ?? req.id;
+        console.log(`INTENTO DE ELIMINAR PRODUCTO id=${id}`);
+        const [result] = await ProductModels.deleteProductById(id);
+        console.log('Resultado deleteProduct:', result);
 
-        res.status(200).json({
-            message: `Producto con id: ${id} eliminado correctamente`
-        });
+        if (!result || typeof result.affectedRows === 'undefined') {
+            console.error('Resultado de la query inesperado', result);
+            return res.status(500).json({ message: 'Error al eliminar producto' });
+        }
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ message: `No existe producto con id: ${id}` });
+        }
+
+        res.status(200).json({ message: `Producto con id: ${id} eliminado correctamente` });
 
     } catch (error) {
         console.error(`Error interno al intentar eliminar un producto con id ${id}`, error);

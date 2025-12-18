@@ -1,16 +1,19 @@
 <%- include("partials/head.ejs") %>
 <%- include("partials/nav.ejs") %>
+
+<section class="filtros">
+    <input type="text" id="buscarNombre" placeholder="Buscar producto por nombre">
+    <select id="filtroCategoria">
+        <option value="todos">Todos</option>
+        <option value="mano_protesica">Manos protésicas</option>
+        <option value="guitarra">Guitarras</option>
+    </select>
+    <button id="btnBuscar">Buscar</button>
+</section>
+
     <main>
-        <section id="contenedor-productos"></section>
-        <% productos.forEach(prod => { %>
-            <div class="card-producto">
-                <img src="<%= prod.img %>" alt="<%= prod.nombre %>">
-                <h3><%= prod.nombre %></h3>
-                <p>Id: <%= prod.id %></p>
-                <p>$<%= prod.precio %></p>
-            </div>
-        <% }) %>
-        </section>
+        <h1 class="titulo">Productos</h1>
+        <section id="contenedor-productos" class="contenedor-productos"></section>
     </main>
-<script src="js/mostrar.js"></script>
+<script src="/js/Productos.js"></script>
 <%- include("partials/footer.ejs") %>
