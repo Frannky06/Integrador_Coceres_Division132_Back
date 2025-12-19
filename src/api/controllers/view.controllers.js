@@ -60,13 +60,13 @@ export const registrosView = async (req, res) => {
                 p.nombre,
                 p.categoria,
                 p.precio,
-                COUNT(v.producto_id) as veces_vendido,
+                COUNT(vp.producto_id) as veces_vendido,
                 SUM(v.cantidad) as cantidad_total
             FROM productos p
-            LEFT JOIN ventas v ON p.id = v.producto_id
+            LEFT JOIN venta_productos vp ON p.id = vp.producto_id
             WHERE p.activo = 1
             GROUP BY p.id, p.nombre, p.categoria, p.precio
-            ORDER BY veces_vendido DESC
+            ORDER BY cantidad_total DESC
             LIMIT 10
         `;
 
@@ -119,11 +119,18 @@ export const registrosView = async (req, res) => {
             topProductos: topProductos || [],
             topVentas: topVentas || [],
             adminLogs: adminLogs || [],
-            estadisticas: estadisticas[0] || {}
+            estadisticas: (estadisticasRows && estadisticasRows[0]) || {
+                productos_activos: 0,
+                total_ventas: 0,
+                ingresos_totales: 0,
+                precio_promedio: 0,
+                total_encuestas: 0,
+                puntuacion_promedio: 0
+            }
         });
     } catch (error) {
         console.error("Error al cargar registros:", error);
-        res.status(500).render("error", {
+        res.status(500).send("error", {
             message: "Error al cargar los registros"
         });
     }

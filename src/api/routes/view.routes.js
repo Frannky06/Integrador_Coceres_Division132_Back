@@ -12,4 +12,5 @@ router.get("/modificar", modifyProduct);
 router.get("/eliminar", deleteProduct);
 router.get("/registros", logAdminAccess, registrosView);
 
+
 export default router;

@@ -4,7 +4,7 @@ export const createTicket = async (req, res) => {
     try {
         const { nombre_usuario, total, productos } = req.body;
 
-        if (!nombre_usuario || !total || !productos || !Array.isArray(productos)) {
+        if (!nombre_usuario || total == null || !productos || !Array.isArray(productos)) {
             return res.status(400).json({ 
                 error: "Datos incompletos. Se requiere: nombre_usuario, total y array productos" 
             });

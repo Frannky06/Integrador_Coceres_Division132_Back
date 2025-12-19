@@ -19,7 +19,7 @@ app.use(express.static(join(__dirname, "src/public"))); //carpeta publica para a
 // Configuramos EJS como motor de plantillas
 app.set("view engine", "ejs");
 app.set("views", join(__dirname, "src/views")); // Nuestras vistas se serviran desde la carpeta viwews
-
+app.use(express.urlencoded({ extended: true }));
 //RUTAS
 app.use("/api/productos", productRoutes);
 app.use("/api/ticket", ticketRoutes);

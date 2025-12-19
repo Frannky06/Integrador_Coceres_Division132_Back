@@ -1,9 +1,9 @@
 import { Router } from "express";
-import { getEstadisticas } from "../controllers/admin.controller.js";
+import { renderRegistros } from "../controllers/admin.controller.js";
 
 const router = Router();
 
-// GET /api/admin/estadisticas - Obtener todas las estadísticas
-router.get("/estadisticas", getEstadisticas);
+// Vista de registros admin
+router.get("/registros", renderRegistros);
 
 export default router;
